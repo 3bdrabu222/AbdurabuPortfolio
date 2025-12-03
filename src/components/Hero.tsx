@@ -80,7 +80,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-primary-600 via-purple-600 to-pink-600 bg-clip-text text-transparent leading-tight"
               style={{ wordSpacing: '0.15em', letterSpacing: '0.02em' }}
             >
               {t.hero.name}
@@ -90,7 +90,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="text-xl md:text-2xl lg:text-3xl font-semibold text-gray-700 dark:text-gray-300 mb-6"
+              className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-gray-700 dark:text-gray-300 mb-6 leading-relaxed"
               style={{ wordSpacing: '0.12em' }}
             >
               {t.hero.title}
@@ -100,7 +100,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 rtl:lg:mr-0"
+              className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 rtl:lg:mr-0 px-2 sm:px-0"
               style={{ wordSpacing: '0.1em', lineHeight: '1.8' }}
             >
               {t.hero.description}
@@ -117,7 +117,7 @@ const Hero: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection('projects')}
-                className="px-8 py-3 bg-gradient-to-r from-primary-600 to-purple-600 text-white rounded-lg font-medium shadow-lg hover:shadow-xl transition-shadow"
+                className="px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base bg-gradient-to-r from-primary-600 to-purple-600 text-white rounded-lg font-medium shadow-lg hover:shadow-xl transition-shadow"
               >
                 {t.hero.cta1}
               </motion.button>
@@ -126,9 +126,9 @@ const Hero: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleDownloadCV}
-                className="px-8 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium shadow-lg hover:shadow-xl transition-shadow flex items-center gap-2"
+                className="px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium shadow-lg hover:shadow-xl transition-shadow flex items-center gap-2"
               >
-                <Download size={20} />
+                <Download size={18} className="sm:w-5 sm:h-5" />
                 {t.hero.cta2}
               </motion.button>
 
@@ -136,7 +136,7 @@ const Hero: React.FC = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => scrollToSection('contact')}
-                className="px-8 py-3 border-2 border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400 rounded-lg font-medium hover:bg-primary-50 dark:hover:bg-gray-800 transition-colors"
+                className="px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base border-2 border-primary-600 text-primary-600 dark:border-primary-400 dark:text-primary-400 rounded-lg font-medium hover:bg-primary-50 dark:hover:bg-gray-800 transition-colors"
               >
                 {t.hero.cta3}
               </motion.button>
@@ -186,7 +186,7 @@ const Hero: React.FC = () => {
               <img
                 src={profileImage}
                 alt="Abdurabu Saleh"
-                className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full shadow-2xl ring-4 ring-white dark:ring-gray-800"
+                className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full shadow-2xl ring-4 ring-white dark:ring-gray-800"
                 loading="eager"
                 style={{ 
                   objectFit: 'cover',
