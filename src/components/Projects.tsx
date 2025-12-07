@@ -24,6 +24,11 @@ const Projects: React.FC = () => {
       link: 'https://serielat.vercel.app/',
       github: null,
     },
+    {
+      ...t.projects.project4,
+      link: 'https://cooking-recipes-nine.vercel.app/',
+      github: null,
+    },
   ];
 
   return (

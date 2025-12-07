@@ -74,9 +74,21 @@ export const translations = {
           'Smooth user experience',
         ],
       },
+      project4: {
+        title: 'Recipe Sharing Platform',
+        period: 'Sep 2024 – Dec 2024',
+        description: 'Developed a modern recipe sharing web application using Node.js and Express. Integrated TheMealDB API for searching, browsing, and discovering recipes. Implemented MongoDB for data storage with MVC architecture. Built a responsive user interface using EJS and Bootstrap.',
+        tags: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Bootstrap', 'TheMealDB API', 'MVC Architecture'],
+        highlights: [
+          'Integrated TheMealDB API for recipe data',
+          'MongoDB database with MVC architecture',
+          'Responsive UI with Bootstrap',
+          'Recipe search and browsing functionality',
+        ],
+      },
     },
     skills: {
-      title: 'Skills & Expertise',
+      title: 'Skills',
       subtitle: 'Technologies and tools I work with',
       technical: 'Technical Skills',
       core: 'Core Competencies',
@@ -86,8 +98,6 @@ export const translations = {
         { name: 'HTML & CSS', level: 90 },
         { name: 'JavaScript', level: 85 },
         { name: 'Python', level: 88 },
-        { name: 'Machine Learning', level: 85 },
-        { name: 'TensorFlow & Keras', level: 82 },
         { name: 'Microsoft Office', level: 90 },
       ],
       coreSkills: [
@@ -209,9 +219,21 @@ export const translations = {
           'تجربة مستخدم سلسة',
         ],
       },
+      project4: {
+        title: 'منصة مشاركة الوصفات',
+        period: 'سبتمبر 2024 – ديسمبر 2024',
+        description: 'تطوير تطبيق ويب حديث لمشاركة الوصفات باستخدام Node.js و Express. دمج TheMealDB API للبحث والتصفح واكتشاف الوصفات. تنفيذ MongoDB لتخزين البيانات مع بنية MVC. بناء واجهة مستخدم متجاوبة باستخدام EJS و Bootstrap.',
+        tags: ['Node.js', 'Express', 'MongoDB', 'EJS', 'Bootstrap', 'TheMealDB API', 'بنية MVC'],
+        highlights: [
+          'دمج TheMealDB API لبيانات الوصفات',
+          'قاعدة بيانات MongoDB مع بنية MVC',
+          'واجهة مستخدم متجاوبة مع Bootstrap',
+          'وظائف البحث والتصفح للوصفات',
+        ],
+      },
     },
     skills: {
-      title: 'المهارات والخبرات',
+      title: 'المهارات',
       subtitle: 'التقنيات والأدوات التي أعمل بها',
       technical: 'المهارات التقنية',
       core: 'الكفاءات الأساسية',
@@ -221,8 +243,6 @@ export const translations = {
         { name: 'HTML و CSS', level: 90 },
         { name: 'جافا سكريبت', level: 85 },
         { name: 'بايثون', level: 88 },
-        { name: 'التعلم الآلي', level: 85 },
-        { name: 'تنسرفلو وكيراس', level: 82 },
         { name: 'مايكروسوفت أوفيس', level: 90 },
       ],
       coreSkills: [
