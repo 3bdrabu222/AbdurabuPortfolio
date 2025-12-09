@@ -12,7 +12,7 @@ export const translations = {
       greeting: 'Hello, I\'m',
       name: 'Abdurabu Saleh Abdurabu Ali',
       title: 'Computer Science Graduate',
-      description: 'Motivated Computer Science graduate with a good foundation in Java, SQL, web development, and IT service delivery. Passionate about problem-solving, software engineering, and continuous learning.',
+      description: 'Motivated Computer Science graduate with a good foundation in Java, SQL, web development, and IT service delivery. Passionate about problem-solving, software engineering, data analysis, and continuous learning.',
       cta1: 'View Projects',
       cta2: 'Download CV',
       cta3: 'Contact Me',
@@ -20,7 +20,7 @@ export const translations = {
     about: {
       title: 'About Me',
       subtitle: 'Get to know me better',
-      description: 'Motivated Computer Science graduate with a good foundation in Java, SQL, web development, and IT service delivery. Passionate about problem-solving, software engineering, and continuous learning. Completed a comprehensive IT Service Delivery training, gaining practical experience in troubleshooting user support and system maintenance. Seeking opportunities to apply technical and analytical skills in dynamic environments while expanding expertise in software development and IT operations.',
+      description: 'A motivated computer science graduate with a good foundation in software development, data analysis, and IT service delivery. I have knowledge of Java, SQL, web development, and building data-driven dashboards using Power BI. I am passionate about problem-solving, software engineering, data analysis, and continuous learning. I have completed comprehensive IT service delivery training, with hands-on experience in troubleshooting, user support, and systems maintenance. I am seeking entry-level opportunities to apply my technical and analytical skills while progressing in software development, data analysis, and IT operations.',
       education: 'Education',
       university: 'Imam Mohammad Ibn Saud Islamic University',
       degree: 'Bachelor\'s Degree in Computer Science',
