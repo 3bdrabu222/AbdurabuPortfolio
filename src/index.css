@@ -1,102 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+@import '@fontsource-variable/alexandria';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* mark = accent as a fill, hi = accent as text, quiet = unhighlighted chart marks */
+:root {
+  --bg: 246 246 244; --panel: 255 255 255; --line: 216 214 209; --ink: 22 20 18; --mute: 92 86 78;
+  --mark: 226 183 0; --hi: 118 91 0; --quiet: 190 186 178;
+  color-scheme: light;
+}
+.dark {
+  --bg: 11 10 9; --panel: 20 18 16; --line: 48 44 39; --ink: 244 240 232; --mute: 168 160 148;
+  --mark: 242 200 17; --hi: 242 200 17; --quiet: 92 85 76;
+  color-scheme: dark;
+}
+
 @layer base {
-  body {
-    @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-white;
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-
-  .font-arabic {
-    font-family: 'Cairo', system-ui, sans-serif;
-  }
-
-  /* Fix Arabic text spacing */
-  [dir="rtl"] {
-    word-spacing: 0.1em;
-    letter-spacing: 0.01em;
-  }
-
-  [dir="rtl"] h1,
-  [dir="rtl"] h2,
-  [dir="rtl"] h3 {
-    word-spacing: 0.15em;
-    letter-spacing: 0.02em;
-    padding-bottom: 0.5rem;
-  }
-
-  /* Add padding to all titles for better spacing */
-  h1, h2, h3 {
-    padding-bottom: 0.3rem;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; font-size: 1.0625rem; line-height: 1.65; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display font-semibold; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  [dir='rtl'] body { line-height: 1.85; }
+  :focus-visible { outline: 2px solid rgb(var(--hi)); outline-offset: 3px; }
+  ::selection { background: rgb(var(--mark)); color: #0b0a09; }
+  button { touch-action: manipulation; }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-md px-5 font-medium transition-colors; }
+  .btn-main { @apply btn bg-mark text-[#0b0a09] hover:bg-ink hover:text-bg; }
+  .btn-line { @apply btn border border-quiet text-ink hover:border-ink; }
+  .h-section { @apply text-3xl sm:text-4xl lg:text-5xl; line-height: 1.2; }
+  [dir='rtl'] .h-section { line-height: 1.4; }
+  .link { @apply underline decoration-mark decoration-2 underline-offset-4 hover:text-hi; }
+  .field { @apply w-full rounded-md border border-quiet bg-panel px-4 py-3 text-ink placeholder:text-mute; }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+.num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+
+/* The portrait was shot on black, so its edges dissolve into the page. */
+.portrait {
+  -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 30%, #000 72%, transparent 97%), linear-gradient(#000 62%, transparent 96%);
+  mask-image: linear-gradient(to right, transparent 4%, #000 30%, #000 72%, transparent 97%), linear-gradient(#000 62%, transparent 96%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 
-/* Mobile optimizations */
-@media (max-width: 640px) {
-  body {
-    font-size: 14px;
-  }
-  
-  h1 {
-    font-size: 1.75rem !important;
-    line-height: 1.2;
-  }
-  
-  h2 {
-    font-size: 1.5rem !important;
-    line-height: 1.3;
-  }
-  
-  h3 {
-    font-size: 1.25rem !important;
-    line-height: 1.4;
-  }
-}
+.draw { animation: draw 2.2s 0.2s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-800;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-primary-600 dark:bg-primary-500 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-primary-700 dark:bg-primary-600;
-}
-
-/* Selection */
-::selection {
-  @apply bg-primary-600 text-white;
-}
-
-::-moz-selection {
-  @apply bg-primary-600 text-white;
-}
-
-/* Improve image quality */
-img {
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-  -ms-interpolation-mode: bicubic;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }

@@ -1,113 +1,41 @@
-# Abdurabu Saleh - Portfolio Website
+# Abdurabu Saleh, data analyst portfolio
 
-A modern, professional portfolio website built with React, TypeScript, and TailwindCSS. Features bilingual support (English/Arabic), dark mode, and beautiful animations.
+Live at https://abdurabu-portfolio.vercel.app (English and Arabic, dark and light).
 
-## Features
+## What is on the site
 
-- ✨ Modern and professional design
-- 🌓 Dark/Light mode toggle
-- 🌍 Bilingual support (English/Arabic with RTL)
-- 🎨 Beautiful animations with Framer Motion
-- 📱 Fully responsive design
-- ⚡ Fast performance with Vite
-- 🎯 TypeScript for type safety
-- 🎭 Smooth scrolling and transitions
+- **Case studies** that open with the finding, followed by the checks and limits behind it
+- **Retail dashboard** with cross-filtering, on a cleaned UK retail dataset
+- **SQL console** running SQLite in the browser on 3,229 films (loads on the first query)
+- **Contact form** that opens WhatsApp or email with the message filled in
 
-## Tech Stack
+Built with React, TypeScript, Vite and Tailwind CSS. The charts are plain SVG and HTML.
 
-- **React 18** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool
-- **TailwindCSS** - Styling
-- **Framer Motion** - Animations
-- **Lucide React** - Icons
+## Run it
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 16+ and npm
-
-### Installation
-
-1. Clone the repository
-```bash
-git clone <repository-url>
-cd AbdurabuPortfolio
-```
-
-2. Install dependencies
 ```bash
 npm install
+npm run dev      # http://localhost:3000
+npm run build    # output in dist/
 ```
 
-3. Start the development server
+## Where to change things
+
+| What | Where |
+| --- | --- |
+| All text, in both languages | `src/content.ts` |
+| Email, phone, links, CV path | `profile` at the top of `src/content.ts` |
+| CV file | `public/Abdurabu_Saleh_Ali_CV.pdf` |
+| Colours | the variables at the top of `src/index.css` |
+| Case study chart values | `src/components/Work.tsx` |
+
+## Rebuild the data and images
+
+The raw datasets are not in this repository. Pass the folder that contains them:
+
 ```bash
-npm run dev
+node scripts/build-data.mjs "path/to/dataset/folders"
+node scripts/build-images.mjs
 ```
 
-4. Open your browser and visit `http://localhost:3000`
-
-## Build for Production
-
-```bash
-npm run build
-```
-
-The build output will be in the `dist` directory.
-
-## Preview Production Build
-
-```bash
-npm run preview
-```
-
-## Project Structure
-
-```
-AbdurabuPortfolio/
-├── src/
-│   ├── components/      # React components
-│   ├── contexts/        # React contexts (Theme, Language)
-│   ├── i18n/           # Translation files
-│   ├── App.tsx         # Main App component
-│   ├── main.tsx        # Entry point
-│   └── index.css       # Global styles
-├── public/             # Static assets
-├── index.html          # HTML template
-└── package.json        # Dependencies
-```
-
-## Customization
-
-### Adding Your Information
-
-1. Update profile image: Replace `4-3248-Edit.jpg` with your photo
-2. Edit translations in `src/i18n/translations.ts`
-3. Update social links in `Header.tsx` and `Footer.tsx`
-4. Modify contact information in `Contact.tsx`
-
-### Changing Colors
-
-Edit the color scheme in `tailwind.config.js`:
-
-```js
-colors: {
-  primary: {
-    // Your custom colors
-  },
-}
-```
-
-## License
-
-© 2024 Abdurabu Saleh Abdurabu Ali. All rights reserved.
-
-## Contact
-
-- Email: abdurabu@example.com
-- Location: Saudi Arabia
-
----
-
-Built with ❤️ by Abdurabu Saleh
+`src/data/orders.json` is an anonymised index and has no script here.

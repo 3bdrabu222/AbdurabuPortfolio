@@ -1,22 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" class="dark">
   <head>
     <meta charset="UTF-8" />
-    
-    <!-- Favicons for all devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdurabu Saleh, Data Analyst in Riyadh</title>
+    <meta name="description" content="Data analyst in Riyadh working with Power BI, SQL and Python. Case studies on real datasets, plus a live dashboard and SQL console you can use in the browser." />
+    <link rel="canonical" href="https://abdurabu-portfolio.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://abdurabu-portfolio.vercel.app/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://abdurabu-portfolio.vercel.app/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://abdurabu-portfolio.vercel.app/" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Abdurabu Saleh Abdurabu Ali - Computer Science Graduate | Portfolio" />
-    <meta name="theme-color" content="#6366f1" />
-    <title>Abdurabu Saleh - Portfolio</title>
+    <meta name="theme-color" content="#0b0a09" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://abdurabu-portfolio.vercel.app/" />
+    <meta property="og:title" content="Abdurabu Saleh, Data Analyst in Riyadh" />
+    <meta property="og:description" content="Power BI, SQL and Python case studies, plus a live dashboard and SQL console." />
+    <meta property="og:image" content="https://abdurabu-portfolio.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_SA" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdurabu Saleh Abdurabu Ali",
+        "alternateName": "عبدربه صالح عبدربه علي",
+        "jobTitle": "Data Analyst",
+        "url": "https://abdurabu-portfolio.vercel.app/",
+        "image": "https://abdurabu-portfolio.vercel.app/og.jpg",
+        "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Imam Mohammad Ibn Saud Islamic University" },
+        "knowsAbout": ["Power BI", "DAX", "Power Query", "SQL", "Python", "Data analysis"],
+        "sameAs": ["https://github.com/3bdrabu222", "https://www.linkedin.com/in/abdurabu-saleh-ba7a7531a"]
+      }
+    </script>
+    <script>
+      // Runs before first paint so the page never flashes the wrong language or theme.
+      (function () {
+        var d = document.documentElement, get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var lang = new URLSearchParams(location.search).get('lang') || get('language-choice') || (navigator.language || 'en').slice(0, 2);
+        if (lang === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
+        if (get('theme-choice') === 'light') d.classList.remove('dark');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Abdurabu Saleh, Data Analyst in Riyadh</h1>
+      <p>This page needs JavaScript for its charts. <a href="/Abdurabu_Saleh_Ali_CV.pdf">Read the CV</a> or email alshrafi1999@gmail.com.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

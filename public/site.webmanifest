@@ -1,7 +1,7 @@
 {
   "name": "Abdurabu Saleh - Portfolio",
   "short_name": "AS Portfolio",
-  "description": "Personal portfolio of Abdurabu Saleh - Computer Science Graduate",
+  "description": "Data analyst in Riyadh: Power BI, SQL and Python case studies",
   "icons": [
     {
       "src": "/favicon.svg",
@@ -19,8 +19,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#6366f1",
-  "background_color": "#ffffff",
+  "theme_color": "#0b0a09",
+  "background_color": "#0b0a09",
   "display": "standalone",
   "start_url": "/"
 }

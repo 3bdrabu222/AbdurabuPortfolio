@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdurabu-portfolio.vercel.app/sitemap.xml

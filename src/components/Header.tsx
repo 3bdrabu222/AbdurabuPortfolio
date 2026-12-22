@@ -1,136 +1,55 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Menu, X, Moon, Sun, Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { profile } from '../content';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 
-const Header: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { language, setLanguage, t, isRTL } = useLanguage();
+export default function Header() {
+  const { t, language, setLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-  const navItems = [
-    { id: 'home', label: t.nav.home },
-    { id: 'about', label: t.nav.about },
-    { id: 'projects', label: t.nav.projects },
-    { id: 'skills', label: t.nav.skills },
-    { id: 'experience', label: t.nav.experience },
-    { id: 'contact', label: t.nav.contact },
-  ];
+  const links = [['#work', t.nav.work], ['#lab', t.nav.lab], ['#software', t.nav.software], ['#certificates', t.nav.certificates], ['#about', t.nav.about], ['#contact', t.nav.contact]];
+  const icon = 'grid h-11 w-11 place-items-center rounded-md hover:text-hi';
 
+  // The hero is always dark, so the bar stays dark while it sits on top of it.
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-lg'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 md:h-20">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="text-2xl font-bold bg-gradient-to-r from-primary-600 to-purple-600 bg-clip-text text-transparent cursor-pointer"
-            onClick={() => scrollToSection('home')}
-          >
-            {isRTL ? 'ع.ص' : 'AS'}
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8 rtl:space-x-reverse">
-            {navItems.map((item) => (
-              <motion.button
-                key={item.id}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors font-medium"
-              >
-                {item.label}
-              </motion.button>
-            ))}
-          </div>
-
-          {/* Theme & Language Toggle */}
-          <div className="flex items-center space-x-4 rtl:space-x-reverse">
-            <motion.button
-              whileHover={{ scale: 1.1, rotate: 180 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-              aria-label="Toggle theme"
-            >
-              {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-            </motion.button>
-
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
-              className="p-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 flex items-center space-x-1 rtl:space-x-reverse"
-              aria-label="Toggle language"
-            >
-              <Globe size={20} />
-              <span className="text-sm font-medium">{language === 'en' ? 'AR' : 'EN'}</span>
-            </motion.button>
-
-            {/* Mobile Menu Button */}
-            <motion.button
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </motion.button>
-          </div>
+    <header className={`fixed inset-x-0 top-0 z-40 ${open ? '' : 'transition-colors'} ${scrolled || open ? 'border-b border-line bg-bg text-ink' : 'dark border-b border-transparent text-ink'}`}>
+      <a href="#work" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:bg-mark focus:p-3 focus:text-[#0b0a09]">{t.nav.skip}</a>
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <a href="#top" className="whitespace-nowrap font-display font-semibold" onClick={() => setOpen(false)}>{t.hero.name}</a>
+        <nav className="hidden items-center gap-7 lg:flex">
+          {links.map(([href, label]) => <a key={href} href={href} className="hover:text-hi">{label}</a>)}
+        </nav>
+        <div className="flex items-center">
+          <a href={profile.cv} download className="me-2 hidden min-h-[2.5rem] items-center rounded-md border border-quiet px-4 font-medium hover:border-ink lg:inline-flex">{t.nav.cv}</a>
+          <button type="button" onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')} lang={language === 'en' ? 'ar' : 'en'} className="h-11 px-3 font-medium hover:text-hi">{t.nav.language}</button>
+          <button type="button" onClick={toggleTheme} aria-label={t.nav.theme} className={icon}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={open ? t.nav.close : t.nav.menu} className={`${icon} lg:hidden`}>{open ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="md:hidden py-4 bg-white dark:bg-gray-900 rounded-lg mt-2 shadow-xl"
-          >
-            {navItems.map((item, index) => (
-              <motion.button
-                key={item.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              >
-                {item.label}
-              </motion.button>
-            ))}
-          </motion.div>
-        )}
-      </nav>
-    </motion.header>
+      </div>
+      {open && (
+        <nav id="menu" className="wrap border-t border-line pb-5 pt-2 lg:hidden">
+          {[...links, [profile.cv, t.hero.cv]].map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)} className="block py-3 font-display text-lg">{label}</a>
+          ))}
+        </nav>
+      )}
+    </header>
   );
-};
-
-export default Header;
+}

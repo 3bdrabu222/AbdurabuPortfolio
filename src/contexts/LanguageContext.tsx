@@ -1,52 +1,43 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations, Language, TranslationKeys } from '../i18n/translations';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { content, Content, Language } from '../content';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: TranslationKeys;
+  t: Content;
   isRTL: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLang] = useState<Language>(() => (document.documentElement.lang === 'ar' ? 'ar' : 'en'));
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ar')) {
-      setLanguage(savedLanguage);
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem('language', language);
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-    
-    // Add or remove Arabic font class
-    if (language === 'ar') {
-      document.documentElement.classList.add('font-arabic');
-    } else {
-      document.documentElement.classList.remove('font-arabic');
-    }
+    document.title = content[language].meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', content[language].meta.description);
   }, [language]);
 
-  const value: LanguageContextType = {
-    language,
-    setLanguage,
-    t: translations[language],
-    isRTL: language === 'ar',
+  const setLanguage = (lang: Language) => {
+    localStorage.setItem('language-choice', lang);
+    // Keep the address shareable: a copied link opens in the language it was copied from.
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    window.history.replaceState(null, '', url);
+    setLang(lang);
   };
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t: content[language], isRTL: language === 'ar' }}>
+      {children}
+    </LanguageContext.Provider>
+  );
 };
 
 export const useLanguage = () => {
   const context = useContext(LanguageContext);
-  if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
+  if (!context) throw new Error('useLanguage must be used within a LanguageProvider');
   return context;
 };
