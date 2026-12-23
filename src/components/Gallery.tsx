@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { tilt } from '../tilt';
 
 export interface Shot { src: string; alt: string }
 
@@ -12,7 +13,7 @@ export default function Gallery({ label, shots, width, height, lead, compact }: 
   const move = (by: number) => setN((v) => (v + by + shots.length) % shots.length);
   const open = (i: number) => { setN(i); dialog.current?.showModal(); };
   const thumb = (s: Shot, i: number) => (
-    <button key={s.src} type="button" aria-label={`${t.gallery.open}: ${s.alt}`} onClick={() => open(i)} className="block w-full overflow-hidden rounded border border-line hover:border-mark">
+    <button key={s.src} type="button" aria-label={`${t.gallery.open}: ${s.alt}`} onClick={() => open(i)} {...tilt} className="tilt relative block w-full overflow-hidden rounded border border-line hover:border-mark">
       <img src={s.src} alt="" loading="lazy" width={width} height={height} className="h-auto w-full" />
     </button>
   );
